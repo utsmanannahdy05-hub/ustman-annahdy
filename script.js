@@ -11,7 +11,7 @@ window.addEventListener('load', () => {
 });
 
 // ==========================================
-// 1B. MOBILE HAMBURGER MENU (SETENGAH LAYAR)
+// 1B. MOBILE MENU
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -52,10 +52,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768 && isMenuOpen) {
-      toggleMenu();
-    }
+    if (window.innerWidth >= 768 && isMenuOpen) toggleMenu();
   });
+});
+
+// ==========================================
+// 1C. NAVBAR SOLID SAAT SCROLL
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  const navbar = document.getElementById('main-navbar');
+  if (!navbar) return;
+
+  const onScroll = () => {
+    if (window.scrollY > 40) {
+      navbar.classList.remove('bg-maroon/50', 'backdrop-blur-sm');
+      navbar.classList.add('bg-maroon-dark/95', 'backdrop-blur-md', 'shadow-lg', 'shadow-black/30');
+    } else {
+      navbar.classList.remove('bg-maroon-dark/95', 'backdrop-blur-md', 'shadow-lg', 'shadow-black/30');
+      navbar.classList.add('bg-maroon/50', 'backdrop-blur-sm');
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 });
 
 // ==========================================
@@ -78,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 3. UTIL: ESCAPE HTML
+// 3. UTIL
 // ==========================================
 function escapeHtml(str) {
   if (!str) return '';
@@ -88,7 +107,7 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// 4. DATA: ENGLISH PROJECTS
+// 4. DATA: ENGLISH
 // ==========================================
 const defaultEnglishProjects = [
   {
@@ -182,17 +201,16 @@ const webProjects = [
   { title: 'Python JSON Project', tag: 'Python API', desc: 'Program jadwal sholat otomatis menggunakan pengolahan data JSON dan REST API.', img: 'images/web-json.jpg', fallbackImg: 'https://images.unsplash.com/photo-1623282033815-40b05d96c903?auto=format&fit=crop&w=800&q=80', url: 'https://github.com/utsmanannahdy05-hub/python-api/blob/main/tugas2.py' }
 ];
 
-// ===== REACT & JS PROJECTS =====
+// ===== REACT & JS (FIX: typo 'x' dihapus) =====
 const reactProjects = [
   {
-    title: 'React aplikasi seoklah',
+    title: 'React Aplikasi Sekolah',
     tag: 'React JS',
-    desc: 'tugas membuat aplikasi sekolah  .',
+    desc: 'Tugas membuat aplikasi sekolah menggunakan React.',
     img: 'images/react-todo.jpg',
     fallbackImg: 'images/image.png',
     url: 'https://enjoy-study-sigma.vercel.app/'
-  },x
-  
+  }
 ];
 
 const arabicProjects = [
@@ -204,7 +222,7 @@ const arabicProjects = [
 ];
 
 // ==========================================
-// 6. RENDER SEMUA GRID
+// 6. RENDER
 // ==========================================
 function renderEnglishCards() {
   const grid = document.getElementById('english-cards-grid');
@@ -241,7 +259,6 @@ function renderEnglishCards() {
   }).join('');
 }
 
-// Card horizontal compact untuk Web, React, Arabic
 function renderHorizontalCard(p, index, prefix) {
   const fallback = p.fallbackImg || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80';
   return `
@@ -266,7 +283,6 @@ function renderHorizontalCard(p, index, prefix) {
 }
 
 function renderAllStaticGrids() {
-  // KITAB
   const kitabGrid = document.getElementById('kitab-cards-grid');
   if (kitabGrid) {
     kitabGrid.innerHTML = kitabList.map(k => `
@@ -294,19 +310,16 @@ function renderAllStaticGrids() {
     `).join('');
   }
 
-  // WEB (HORIZONTAL)
   const webGrid = document.getElementById('web-cards-grid');
   if (webGrid) {
     webGrid.innerHTML = webProjects.map((p, i) => renderHorizontalCard(p, i, 'web')).join('');
   }
 
-  // REACT (HORIZONTAL)
   const reactGrid = document.getElementById('react-cards-grid');
   if (reactGrid) {
     reactGrid.innerHTML = reactProjects.map((p, i) => renderHorizontalCard(p, i, 'react')).join('');
   }
 
-  // ARABIC (HORIZONTAL)
   const arabicGrid = document.getElementById('arabic-cards-grid');
   if (arabicGrid) {
     arabicGrid.innerHTML = arabicProjects.map((p, i) => renderHorizontalCard(p, i, 'arabic')).join('');
@@ -314,7 +327,7 @@ function renderAllStaticGrids() {
 }
 
 // ==========================================
-// 7. FILTER PROYEK
+// 7. FILTER
 // ==========================================
 function setProjectFilter(category) {
   document.querySelectorAll('.filter-pill').forEach(btn => {
@@ -399,7 +412,6 @@ function openKitabDetailModal(kitabId) {
   document.body.style.overflow = 'hidden';
 }
 
-// Modal detail untuk Web / React / Arabic
 function openProjectDetailModal(type, index) {
   const map = { web: webProjects, react: reactProjects, arabic: arabicProjects };
   const data = map[type] && map[type][index];
@@ -646,24 +658,4 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   renderEnglishCards();
   renderAllStaticGrids();
-});
-// ==========================================
-// 1C. NAVBAR SOLID SAAT SCROLL
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-  const navbar = document.getElementById('main-navbar');
-  if (!navbar) return;
-
-  const onScroll = () => {
-    if (window.scrollY > 40) {
-      navbar.classList.remove('bg-maroon/50', 'backdrop-blur-sm');
-      navbar.classList.add('bg-maroon-dark/95', 'backdrop-blur-md', 'shadow-lg', 'shadow-black/30');
-    } else {
-      navbar.classList.remove('bg-maroon-dark/95', 'backdrop-blur-md', 'shadow-lg', 'shadow-black/30');
-      navbar.classList.add('bg-maroon/50', 'backdrop-blur-sm');
-    }
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 });
