@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utsman Annahdy | Creative Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Anton', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
+          },
+          colors: {
+            maroon: { DEFAULT: '#3b0d0d', light: '#521313', dark: '#1a0505' },
+            cream:  { DEFAULT: '#fdf5e6', dark: '#f0e6d2' },
+            wine:   { DEFAULT: '#991b1b', light: '#7f1d1d', soft: '#fef2f2' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .text-outline { -webkit-text-stroke: 1px #fdf5e6; color: transparent; }
+    .bg-grid-faint {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1a0505; }
+    ::-webkit-scrollbar-thumb { background: #991b1b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7f1d1d; }
+
+    @keyframes loading {
+      0%   { transform: scaleX(0); }
+      50%  { transform: scaleX(1); }
+      100% { transform: scaleX(0); transform-origin: right; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* ============ GALLERY SWIPER — MODEL BARU ============ */
+    .mySwiper {
+      perspective: 1400px;
+      padding: 20px 0 10px;
+      overflow: visible;
+    }
+    .mySwiper .swiper-slide {
+      width: 280px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.6s ease,
+                  filter 0.6s ease;
+      transform-origin: center center;
+      backface-visibility: hidden;
+    }
+    @media (min-width: 768px) {
+      .mySwiper .swiper-slide { width: 420px; }
+    }
+
+    .mySwiper .swiper-slide-active .swiper-card {
+      box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8),
+                  0 0 0 2px rgba(253,245,230,0.25);
+    }
+    .mySwiper .swiper-slide-active img {
+      filter: brightness(1) contrast(1.05);
+    }
+    .mySwiper .swiper-slide:not(.swiper-slide-active) img {
+      filter: grayscale(100%) brightness(0.55);
+    }
+    .mySwiper .swiper-slide:not(.swiper-slide-active) .swiper-card {
+      opacity: 0.75;
+    }
+    .mySwiper .swiper-slide:hover img {
+      filter: grayscale(0%) brightness(0.95);
+    }
+
+    .gallery-number {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 20;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fdf5e6;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      letter-spacing: 0.1em;
+    }
+
+    .gal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fdf5e6;
+      color: #3b0d0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px -8px rgba(0,0,0,0.5);
+      transition: transform 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .gal-nav:hover {
+      transform: translateY(-50%) scale(1.1);
+      background: #fff;
+    }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+    @media (min-width: 768px) {
+      .gal-prev { left: -10px; }
+      .gal-next { right: -10px; }
+    }
+
+    .swiper-progress-bars .bar {
+      flex: 1;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.15);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: height 0.3s ease;
+    }
+    .swiper-progress-bars .bar:hover { height: 6px; }
+    .swiper-progress-bars .bar-fill {
+      position: absolute;
+      inset: 0;
+      background: #fdf5e6;
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .swiper-progress-bars .bar.is-active .bar-fill {
+      transform: scaleX(1);
+    }
+
+    /* Line clamp untuk card horizontal */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="bg-maroon-dark text-white font-sans antialiased selection:bg-cream selection:text-maroon relative">
+
+  <!-- ==================== PRELOADER ==================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-maroon-dark flex flex-col items-center justify-center transition-opacity duration-700">
+    <div class="absolute w-64 h-64 bg-cream rounded-full blur-[100px] opacity-20 animate-pulse"></div>
+    <img src="images/logo (1).png" alt="Utsman Annahdy Logo"
+         class="relative w-40 md:w-56 object-contain animate-pulse drop-shadow-[0_0_30px_rgba(253,245,230,0.3)]">
+    <div class="relative mt-8 flex flex-col items-center gap-3">
+      <span class="font-heading text-cream tracking-[0.3em] text-sm md:text-base animate-bounce">LOADING...</span>
+      <div class="w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+        <div class="h-full bg-cream w-full animate-[loading_2s_ease-in-out_infinite] origin-left"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR (FIXED / NGIKUT SCROLL) ==================== -->
+  <nav id="main-navbar" class="fixed w-full top-0 z-50 border-b border-white/10 bg-maroon/50 backdrop-blur-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+      
+      <!-- Logo -->
+      <a href="#about" class="flex items-center group -ml-4 md:-ml-6">
+        <img src="images/logo (1).png" alt="Logo Utsman"
+             class="h-14 md:h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+      </a>
+
+      <!-- Menu Desktop -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+        <a href="#home" class="hover:text-cream transition-colors">(01.Home)</a>
+        <a href="#about" class="hover:text-cream transition-colors">(02.About)</a>
+        <a href="#skills" class="hover:text-cream transition-colors">(03.Skills)</a>
+        <a href="#works" class="hover:text-cream transition-colors">(04.Works)</a>
+        <a href="#contact" class="hover:text-cream transition-colors">(05.Contact)</a>
+      </div>
+
+      <!-- Sosmed Desktop & Tombol Hamburger Mobile -->
+      <div class="flex items-center gap-4 text-white/80 relative z-50">
+        <div class="hidden md:flex items-center gap-4">
+          <a href="https://www.instagram.com/utsman_annahdy/" target="_blank" class="hover:text-cream transition"><i class="fab fa-instagram text-lg"></i></a>
+          <a href="https://github.com/utsmanannahdy05-hub" target="_blank" class="hover:text-cream transition"><i class="fab fa-github text-lg"></i></a>
+          <a href="https://t.me/" target="_blank" class="hover:text-cream transition"><i class="fab fa-telegram text-lg"></i></a>
+        </div>
+
+        <!-- HAMBURGER BUTTON (Hanya muncul di mobile) -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                class="md:hidden text-cream text-2xl focus:outline-none cursor-pointer p-2 relative z-50">
+          <i class="fas fa-bars" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU OVERLAY (Setengah Layar) -->
+    <div id="mobile-menu"
+         class="fixed top-20 left-0 w-full h-[50vh] bg-maroon-dark/95 backdrop-blur-lg border-b border-white/10 z-40 transform -translate-y-[150%] opacity-0 pointer-events-none transition-all duration-500 ease-in-out md:hidden overflow-y-auto">
+      <div class="flex flex-col justify-between h-full px-6 py-8">
+        
+        <!-- Link Navigasi Mobile -->
+        <div class="flex flex-col space-y-4 text-lg font-medium text-white/90">
+          <a href="#home" class="mobile-link hover:text-cream transition-colors border-b border-white/5 pb-2">(01.Home)</a>
+          <a href="#about" class="mobile-link hover:text-cream transition-colors border-b border-white/5 pb-2">(02.About)</a>
+          <a href="#skills" class="mobile-link hover:text-cream transition-colors border-b border-white/5 pb-2">(03.Skills)</a>
+          <a href="#works" class="mobile-link hover:text-cream transition-colors border-b border-white/5 pb-2">(04.Works)</a>
+          <a href="#contact" class="mobile-link hover:text-cream transition-colors pb-2">(05.Contact)</a>
+        </div>
+
+        <!-- Sosmed di Mobile -->
+        <div class="flex items-center gap-6 text-cream pt-6 border-t border-white/10">
+          <a href="https://www.instagram.com/utsman_annahdy/" target="_blank" class="hover:text-white transition text-xl"><i class="fab fa-instagram"></i></a>
+          <a href="https://github.com/utsmanannahdy05-hub" target="_blank" class="hover:text-white transition text-xl"><i class="fab fa-github"></i></a>
+          <a href="https://t.me/" target="_blank" class="hover:text-white transition text-xl"><i class="fab fa-telegram"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="home" class="relative min-h-screen bg-maroon flex items-center pt-20 overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] opacity-30"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-black rounded-full blur-[100px] opacity-50"></div>
+
+    <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
+      <div class="space-y-4">
+        <h2 class="text-cream font-heading tracking-widest text-xl md:text-2xl mb-2">CREATIVE</h2>
+        <h1 class="text-7xl md:text-[120px] font-heading text-cream leading-[0.9] uppercase">PORTFOLIO <br>Utsman Annahdy</h1>
+        <p class="text-white/70 text-sm md:text-base max-w-sm mt-6">best junior programmer & designer based in cirebon, indonesia.</p>
+      </div>
+      <div class="relative flex justify-center lg:justify-end items-end h-full">
+        <img src="images/monocrom1.png" alt="Utsman"
+             class="w-full max-w-md object-cover object-bottom h-[80vh] mask-image-bottom">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="bg-maroon-dark py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <div class="relative bg-black h-[500px] lg:h-auto rounded-lg overflow-hidden group">
+          <img src="images/WhatsApp Image 2026-12-11 at 19.14.27.jpeg" alt="Describing Me"
+               class="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition duration-700">
+          <div class="absolute inset-0 p-8 flex flex-col justify-center">
+            <h2 class="text-5xl md:text-6xl font-heading text-cream mb-4">Describing Me.</h2>
+            <p class="text-white/80 text-sm max-w-md leading-relaxed text-justify">
+              Saya Utsman Annahdy, seorang pelajar sekaligus pengembang web front-end asal Cirebon. Saya memiliki fokus utama dalam merancang dan membangun antarmuka pengguna yang bersih, modern, dan responsif di berbagai perangkat. Saat ini, saya juga sedang aktif memperluas keahlian ke arah pengembangan full-stack dengan mendalami ekosistem React, bahasa pemrograman Python, serta framework Django untuk membangun aplikasi web yang lebih utuh dan dinamis.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-maroon rounded-lg p-8 md:p-12 flex flex-col justify-between">
+          <div>
+            <h3 class="text-3xl md:text-4xl font-heading text-cream mb-6">Not just a junior dev?</h3>
+            <p class="text-white/70 text-sm leading-relaxed text-justify mb-8">
+              Selain dunia koding, aktif dalam kegiatan keagamaan dan kepenulisan. Hal ini melatih kedisiplinan, detail, dan konsistensi.
+            </p>
+            <div class="font-mono text-sm md:text-base text-white/90 leading-loose overflow-x-auto whitespace-pre-wrap text-left border-l-2 border-cream pl-4 my-6">
+              <span class="text-gray-400/50">// Menampilkan biodata lengkap...</span><br>
+              <span class="text-pink-400">const</span> <span class="text-blue-400">myBiodata</span> = {<br>
+              <span id="typing-target"></span><span class="animate-pulse text-cream font-bold">|</span>
+            </div>
+          </div>
+
+          <div class="mt-8 flex justify-end">
+            <div class="w-64 h-56 md:w-80 md:h-64 bg-black rounded-lg overflow-hidden border border-white/10 shadow-xl">
+              <img src="images/Untitled design.png" alt="Design Image"
+                   class="w-full h-full object-cover grayscale hover:grayscale-0 transition-[filter] duration-500">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section id="skills" class="bg-maroon py-20 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-center text-3xl font-heading text-white mb-16 tracking-wider">What I do?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-cream rounded-xl p-8 text-maroon-dark transform hover:-translate-y-2 transition-transform duration-300">
+          <div class="text-center mb-6">
+            <i class="fas fa-code text-4xl mb-4"></i>
+            <h3 class="font-bold text-lg">Web Development</h3>
+          </div>
+          <p class="text-xs text-center leading-relaxed mb-6">Membangun struktur website yang semantik, cepat, dan responsif.</p>
+        </div>
+        <div class="bg-maroon-light rounded-xl p-8 text-white transform hover:-translate-y-2 transition-transform duration-300 border border-white/5">
+          <div class="text-center mb-6">
+            <i class="fas fa-pen-nib text-4xl mb-4 text-cream"></i>
+            <h3 class="font-bold text-lg">UI/UX Design</h3>
+          </div>
+          <p class="text-xs text-center leading-relaxed mb-6 text-white/70">Merancang antarmuka pengguna yang modern dan bersih.</p>
+        </div>
+        <div class="bg-maroon-light rounded-xl p-8 text-white transform hover:-translate-y-2 transition-transform duration-300 border border-white/5">
+          <div class="text-center mb-6">
+            <i class="fab fa-python text-4xl mb-4 text-cream"></i>
+            <h3 class="font-bold text-lg">Backend Dev</h3>
+          </div>
+          <p class="text-xs text-center leading-relaxed mb-6 text-white/70">Mengelola data menggunakan Python dan Django.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACHIEVEMENTS & TOOLS ==================== -->
+  <section class="bg-cream py-20 text-maroon-dark">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16">
+
+      <div>
+        <h2 class="text-3xl font-heading mb-4">Achievements.</h2>
+        <p class="text-sm mb-8 opacity-80">Beberapa pencapaian dan proyek yang telah saya selesaikan.</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-maroon-dark text-cream p-6 rounded-xl flex flex-col items-center justify-center text-center">
+            <i class="fas fa-book-open text-2xl mb-2 text-cream/70"></i>
+            <span class="font-bold text-xl">3</span>
+            <span class="text-xs">Karya Tulis Kitab</span>
+          </div>
+          <div class="bg-maroon-dark text-cream p-6 rounded-xl flex flex-col items-center justify-center text-center">
+            <i class="fas fa-laptop-code text-2xl mb-2 text-cream/70"></i>
+            <span class="font-bold text-xl">10+</span>
+            <span class="text-xs">Web Projects</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-heading mb-4">My tool kit.</h2>
+        <p class="text-sm mb-8 opacity-80">Teknologi yang saya gunakan sehari-hari.</p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="flex flex-wrap gap-3 max-w-[280px]">
+            <div class="w-14 h-14 bg-maroon-dark rounded-xl flex items-center justify-center text-cream"><i class="fab fa-html5 text-2xl"></i></div>
+            <div class="w-14 h-14 bg-maroon-dark rounded-xl flex items-center justify-center text-cream"><i class="fab fa-css3-alt text-2xl"></i></div>
+            <div class="w-14 h-14 bg-maroon-dark rounded-xl flex items-center justify-center text-cream"><i class="fab fa-js text-2xl"></i></div>
+            <div class="w-14 h-14 bg-maroon-dark rounded-xl flex items-center justify-center text-cream"><i class="fab fa-python text-2xl"></i></div>
+            <div class="w-14 h-14 bg-maroon-dark rounded-xl flex items-center justify-center text-cream"><i class="fab fa-react text-2xl"></i></div>
+            <div class="w-14 h-14 bg-maroon-dark rounded-xl flex items-center justify-center text-cream font-bold text-lg">Dj</div>
+          </div>
+
+          <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden group shadow-xl shrink-0">
+            <img src="images/kucing.png" alt="Utsman"
+                 class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+            <div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500 flex items-center justify-center p-4 text-center">
+              <p class="text-cream font-heading text-lg leading-tight drop-shadow-md">belive yourself because you're worth it</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="works" class="py-24 bg-maroon-dark relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-cream bg-white/10 px-3 py-1 rounded-full mb-3">
+            03 / Portfolio Works
+          </span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading text-cream">
+            My Projects & Documentation in My boarding
+          </h2>
+        </div>
+
+        <div id="filter-tabs" class="flex flex-wrap gap-2 text-xs font-semibold">
+          <button onclick="setProjectFilter('all')" data-filter="all" class="filter-pill px-4 py-2.5 rounded-full bg-wine text-white shadow-sm transition-all border border-wine">Semua Proyek</button>
+          <button onclick="setProjectFilter('web')" data-filter="web" class="filter-pill px-4 py-2.5 rounded-full bg-white/5 text-white/70 border border-white/10 hover:text-cream transition-all">Web & Django</button>
+          <button onclick="setProjectFilter('react')" data-filter="react" class="filter-pill px-4 py-2.5 rounded-full bg-white/5 text-white/70 border border-white/10 hover:text-cream transition-all">React & JS</button>
+          <button onclick="setProjectFilter('english')" data-filter="english" class="filter-pill px-4 py-2.5 rounded-full bg-white/5 text-white/70 border border-white/10 hover:text-cream transition-all">English Assignments</button>
+          <button onclick="setProjectFilter('kitab')" data-filter="kitab" class="filter-pill px-4 py-2.5 rounded-full bg-white/5 text-white/70 border border-white/10 hover:text-cream transition-all">Mulazamah Kitab</button>
+          <button onclick="setProjectFilter('arabic')" data-filter="arabic" class="filter-pill px-4 py-2.5 rounded-full bg-white/5 text-white/70 border border-white/10 hover:text-cream transition-all">Arabic & Al-Qur'an</button>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <div id="section-english" class="project-group mb-16">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-8 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-cream"></span>
+              <h3 class="text-2xl font-bold text-cream">English Assignments</h3>
+              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-wine text-white">Siap Diisi</span>
+            </div>
+            <p class="text-xs sm:text-sm text-white/60 mt-1">
+              Kumpulan tugas Bahasa Inggris. Klik <strong>Edit Data</strong> pada card atau tambahkan card baru.
+            </p>
+          </div>
+          <button onclick="openEnglishFormModal()" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream hover:bg-white text-maroon-dark text-xs font-bold transition-colors">
+            <i class="fas fa-plus"></i> Tambah Card English
+          </button>
+        </div>
+        <div id="english-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- KITAB -->
+      <div id="section-kitab" class="project-group mb-16">
+        <div class="pb-4 mb-8 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cream"></span>
+            <h3 class="text-2xl font-bold text-cream">Mulazamah Kitab Documentation</h3>
+            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/70">Semester II</span>
+          </div>
+          <p class="text-xs sm:text-sm text-white/60 mt-1">
+            Dokumentasi video tasmi 3 marhalah dan karya tulis ilmiah (PDF) untuk kitab Aqidatuna, Fathul-Ali', dan Nabiyyuna.
+          </p>
+        </div>
+        <div id="kitab-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- WEB & DJANGO -->
+      <div id="section-web" class="project-group mb-16">
+        <div class="pb-4 mb-8 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cream"></span>
+            <h3 class="text-2xl font-bold text-cream">Web Development & Django Projects</h3>
+            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/70">Semester I & II</span>
+          </div>
+        </div>
+        <div id="web-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- REACT & JS -->
+      <div id="section-react" class="project-group mb-16">
+        <div class="pb-4 mb-8 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cream"></span>
+            <h3 class="text-2xl font-bold text-cream">React & JavaScript Projects</h3>
+            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-wine text-white">New</span>
+          </div>
+          <p class="text-xs sm:text-sm text-white/60 mt-1">
+            Eksperimen dan proyek interaktif menggunakan React dan JavaScript.
+          </p>
+        </div>
+        <div id="react-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- ARABIC -->
+      <div id="section-arabic" class="project-group">
+        <div class="pb-4 mb-8 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cream"></span>
+            <h3 class="text-2xl font-bold text-cream">Arabic & Al-Qur'an Projects</h3>
+            <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/70">Semester I</span>
+          </div>
+        </div>
+        <div id="arabic-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY SECTION ==================== -->
+  <section id="gallery" class="py-24 bg-maroon relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-black/30 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+      <div class="mb-12 reveal">
+        <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-maroon-dark bg-cream px-3 py-1 rounded-full mb-3">
+          04 / Gallery
+        </span>
+        <h2 class="text-4xl md:text-5xl font-heading text-cream">My Gallery Highlights.</h2>
+        <p class="text-white/60 text-sm mt-2">Geser atau klik panah untuk melihat koleksi lainnya.</p>
+      </div>
+
+      <div class="swiper-progress-bars flex gap-2 mb-10 max-w-md" id="swiperProgressBars"></div>
+
+      <div class="relative">
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+
+            <!-- FOTO 1 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">01</div>
+                <img src="images/about you.jpg" alt="Setup Meja Kerja" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">ABOUT YOU</h4>
+                  <p class="text-white/70 text-sm">masih pake foto orang ntar gw ganti.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 2 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">02</div>
+                <img src="images/fotbar-idn.jpg" alt="fotbar idn" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">fotbar idn</h4>
+                  <p class="text-white/70 text-sm">fotbar sama temen temen IDN</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 3 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">03</div>
+                <img src="images/IMG_20251220_060443_045.jpg" alt="before long marc" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">before long marc</h4>
+                  <p class="text-white/70 text-sm">sebelum mulai acara clas meet.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 4 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">04</div>
+                <img src="images/halaqoh.jpg" alt="with friend" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">with friend</h4>
+                  <p class="text-white/70 text-sm">kebelet face to face</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 5 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">05</div>
+                <img src="images/monocrom1.png" alt="Nongki" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">Nongki</h4>
+                  <p class="text-white/70 text-sm">nongki di cirebon</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 6 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">06</div>
+                <img src="images/IMG_20251220_074017_718 (1).jpg" alt="Momen Kebersamaan" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">Momen Kebersamaan</h4>
+                  <p class="text-white/70 text-sm">mau bakti sosial.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 7 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">07</div>
+                <img src="images/laut2.jpg" alt="SEA" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">SEA</h4>
+                  <p class="text-white/70 text-sm">fibes in cirebon</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 8 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">08</div>
+                <img src="images/laut.jpg" alt="Momen Kebersamaan" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">Momen Kebersamaan</h4>
+                  <p class="text-white/70 text-sm">Selalu ada waktu untuk bercanda.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 9 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">09</div>
+                <img src="images/certificate-5027ee95-1070-4b47-beae-3da7b66e908b (1).png" alt="certifikat" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">certifikat</h4>
+                  <p class="text-white/70 text-sm">certifikat yang saya dapatkan dari web mahir.dev</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOTO 10 -->
+            <div class="swiper-slide">
+              <div class="swiper-card relative w-full h-[420px] md:h-[520px] rounded-3xl overflow-hidden">
+                <div class="gallery-number">10</div>
+                <img src="images/Sertifikat1.jpg" alt="sertifikat" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h4 class="text-cream font-bold text-xl">sertifikat</h4>
+                  <p class="text-white/70 text-sm">sertifikat yang saya dapatkan dari game hour of code</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button id="galPrev" class="gal-nav gal-prev" aria-label="Previous">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="galNext" class="gal-nav gal-next" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== UNIVERSAL MODAL ==================== -->
+  <div id="universal-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-maroon-dark border border-white/20 text-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-8 relative">
+      <div class="px-6 py-4 bg-maroon border-b border-white/10 flex items-center justify-between">
+        <span id="modal-badge" class="font-mono text-xs font-semibold text-cream uppercase tracking-wider">Detail Dokumentasi</span>
+        <button onclick="closeUniversalModal()" class="w-8 h-8 rounded-full bg-black/30 border border-white/10 text-white/70 hover:text-cream hover:border-cream flex items-center justify-center transition-colors">
+          <i class="fas fa-times text-xs"></i>
+        </button>
+      </div>
+      <div id="modal-content" class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="py-20 bg-cream text-maroon-dark">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl font-heading mb-4">How's it your turn.</h2>
+          <p class="text-sm opacity-80 mb-8 max-w-sm">Mari berkolaborasi atau kirimkan pesan/feedback Anda melalui form ini.</p>
+          <div class="flex gap-4">
+            <a href="https://www.instagram.com/utsman_annahdy/" target="_blank" class="w-10 h-10 rounded-full bg-maroon-dark text-cream flex items-center justify-center hover:bg-maroon transition"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com/utsmanannahdy05-hub" target="_blank" class="w-10 h-10 rounded-full bg-maroon-dark text-cream flex items-center justify-center hover:bg-maroon transition"><i class="fab fa-github"></i></a>
+            <a href="https://t.me/" target="_blank" class="w-10 h-10 rounded-full bg-maroon-dark text-cream flex items-center justify-center hover:bg-maroon transition"><i class="fab fa-telegram"></i></a>
+          </div>
+        </div>
+        <div class="bg-transparent">
+          <form action="https://formsubmit.co/utsmanannahdi@gmail.com" method="POST" class="space-y-4">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="New Feedback from Creative Portfolio!">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="text" name="name" required placeholder="Name" class="w-full bg-transparent border-b border-maroon-dark/30 py-3 focus:outline-none focus:border-maroon-dark placeholder-maroon-dark/50 text-sm">
+              <input type="email" name="email" required placeholder="Email" class="w-full bg-transparent border-b border-maroon-dark/30 py-3 focus:outline-none focus:border-maroon-dark placeholder-maroon-dark/50 text-sm">
+            </div>
+            <input type="text" name="subject" placeholder="Subject" class="w-full bg-transparent border-b border-maroon-dark/30 py-3 focus:outline-none focus:border-maroon-dark placeholder-maroon-dark/50 text-sm">
+            <textarea name="message" rows="3" required placeholder="Message" class="w-full bg-transparent border-b border-maroon-dark/30 py-3 focus:outline-none focus:border-maroon-dark placeholder-maroon-dark/50 text-sm resize-none"></textarea>
+            <button type="submit" class="mt-6 bg-maroon-dark text-cream px-8 py-3 rounded-full text-sm font-semibold hover:bg-maroon transition-colors">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-6 bg-maroon-dark border-t border-white/10 text-center text-xs text-white/40">
+    <p>&copy; 2026 Utsman Annahdy. Built with Tailwind CSS, HTML, & JAVA SCRIPT.</p>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
